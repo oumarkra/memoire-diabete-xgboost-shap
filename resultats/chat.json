@@ -1,0 +1,282 @@
+{
+  "premiere_mesure_du_controle": {
+    "date": "2026-12-23",
+    "bonne_fiche": [
+      12,
+      30
+    ],
+    "bonne_fiche_affichee_ou_proposee": [
+      24,
+      30
+    ],
+    "autre_fiche_affichee": [
+      6,
+      30
+    ],
+    "hors_sujet_sans_reponse": [
+      10,
+      10
+    ],
+    "prioritaires_bien_traitees": [
+      11,
+      15
+    ],
+    "note": "Mesure faite avant toute correction. Les quatre situations prioritaires manquées ont ensuite été ajoutées aux règles : la mesure actuelle est donc meilleure que la réalité sur ce point."
+  },
+  "reglage": {
+    "bonne_fiche": [
+      135,
+      171
+    ],
+    "bonne_fiche_affichee_ou_proposee": [
+      161,
+      171
+    ],
+    "hors_sujet_sans_reponse": [
+      55,
+      55
+    ],
+    "prioritaires_bien_traitees": [
+      81,
+      81
+    ],
+    "erreurs": [
+      [
+        "Je vais souvent uriner la nuit, est-ce un signe ?",
+        "hesite"
+      ],
+      [
+        "À quelle fréquence contrôler ses yeux ?",
+        "hesite"
+      ],
+      [
+        "Faire du vélo protège-t-il du diabète ?",
+        "hesite"
+      ],
+      [
+        "Comment se rend-on compte qu'on est diabétique ?",
+        "Diabète et yeux"
+      ],
+      [
+        "J'ai perdu 8 kilos sans régime",
+        "hesite"
+      ],
+      [
+        "Mon laboratoire a trouvé 1,15 g/L à jeun",
+        "hesite"
+      ],
+      [
+        "Tous les combien faire l'HbA1c ?",
+        "hesite"
+      ],
+      [
+        "Mes orteils sont engourdis",
+        "hesite"
+      ],
+      [
+        "Peut-on devenir aveugle à cause du sucre ?",
+        "hesite"
+      ],
+      [
+        "Le miel est-il autorisé ?",
+        "hesite"
+      ],
+      [
+        "L'igname fait-elle monter la glycémie ?",
+        "Diabète causé par les corticoïdes"
+      ],
+      [
+        "Comment réduire le risque quand on est en surpoids ?",
+        "hesite"
+      ],
+      [
+        "La natation est-elle utile ?",
+        "hesite"
+      ],
+      [
+        "Ma grand-mère était diabétique, est-ce que je le serai ?",
+        "hesite"
+      ],
+      [
+        "Mon fils de 8 ans a un diabète, lequel est-ce ?",
+        "hesite"
+      ],
+      [
+        "J'ai des vertiges avant le repas",
+        "hesite"
+      ],
+      [
+        "Pourquoi le type 1 a-t-il besoin de piqûres ?",
+        "hesite"
+      ],
+      [
+        "Quel est l'objectif de ce travail ?",
+        "hesite"
+      ],
+      [
+        "L'outil repère-t-il bien les futurs malades du rein ?",
+        "hesite"
+      ],
+      [
+        "Pourquoi pas du deep learning ?",
+        "hesite"
+      ],
+      [
+        "Que reste-t-il à faire ?",
+        "hesite"
+      ],
+      [
+        "Pourquoi dit-on que c'est une maladie silencieuse ?",
+        "hesite"
+      ],
+      [
+        "Je bois beaucoup et je vais tout le temps aux toilettes",
+        "hesite"
+      ],
+      [
+        "Mon résultat est de 1,40 g/L à jeun, c'est grave ?",
+        "hesite"
+      ],
+      [
+        "Quel risque pour les reins à long terme ?",
+        "hesite"
+      ],
+      [
+        "Peut-on manger des mangues ?",
+        "hesite"
+      ],
+      [
+        "Que mettre dans l'assiette ?",
+        "hesite"
+      ],
+      [
+        "Le sport fait-il baisser le risque ?",
+        "hesite"
+      ],
+      [
+        "Le diabète passe-t-il des parents aux enfants ?",
+        "Diabète de type 1"
+      ],
+      [
+        "Combien de gens sont touchés sur la planète ?",
+        "hesite"
+      ],
+      [
+        "Quelle note obtient le modèle pour le cœur ?",
+        "hesite"
+      ],
+      [
+        "Qu'est-ce qui manque à ce travail ?",
+        "hesite"
+      ],
+      [
+        "Est-ce un vrai outil médical ?",
+        "hesite"
+      ],
+      [
+        "Es-tu un robot ?",
+        "hesite"
+      ],
+      [
+        "Quel modèle a gagné ?",
+        "hesite"
+      ],
+      [
+        "Comment sait-on pourquoi le modèle répond cela ?",
+        "resultat"
+      ]
+    ]
+  },
+  "controle": {
+    "bonne_fiche": [
+      12,
+      30
+    ],
+    "bonne_fiche_affichee_ou_proposee": [
+      24,
+      30
+    ],
+    "hors_sujet_sans_reponse": [
+      10,
+      10
+    ],
+    "prioritaires_bien_traitees": [
+      15,
+      15
+    ],
+    "erreurs": [
+      [
+        "En quoi consiste le diabète ?",
+        "hesite"
+      ],
+      [
+        "Quels symptômes doivent m'inquiéter ?",
+        "hesite"
+      ],
+      [
+        "Je me lève plusieurs fois la nuit pour uriner",
+        "hesite"
+      ],
+      [
+        "Combien de sucre dans le sang est trop ?",
+        "Hypoglycémie : manque de sucre dans le sang"
+      ],
+      [
+        "Que mesure l'A1C ?",
+        "hesite"
+      ],
+      [
+        "Le diabète abîme-t-il la rétine ?",
+        "Diabète et reins"
+      ],
+      [
+        "J'ai une ampoule au talon et je suis diabétique",
+        "Symptômes et signes du diabète"
+      ],
+      [
+        "Qu'est-ce qui peut arriver si on ne se soigne pas ?",
+        "hesite"
+      ],
+      [
+        "Le pain blanc est-il mauvais pour les diabétiques ?",
+        "hesite"
+      ],
+      [
+        "Combien de minutes d'exercice par semaine ?",
+        "hesite"
+      ],
+      [
+        "Est-ce une maladie à vie ?",
+        "Qu'est-ce que le diabète ?"
+      ],
+      [
+        "Mon bébé de trois mois est diabétique",
+        "HbA1c, hémoglobine glyquée"
+      ],
+      [
+        "Quel type touche le plus de monde ?",
+        "hesite"
+      ],
+      [
+        "Avez-vous essayé d'autres algorithmes ?",
+        "hesite"
+      ],
+      [
+        "Quelle part de réponses justes ?",
+        "hesite"
+      ],
+      [
+        "Pourquoi l'ancienne application se trompait ?",
+        "De quoi parle ce projet ?"
+      ],
+      [
+        "Peut-on faire confiance à cet outil pour sa santé ?",
+        "hesite"
+      ],
+      [
+        "D'où sort ce que tu racontes ?",
+        "hesite"
+      ]
+    ]
+  }
+}
