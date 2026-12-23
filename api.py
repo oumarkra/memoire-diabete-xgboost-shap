@@ -1,0 +1,26 @@
+"""API de démonstration : python api.py, puis POST /predire avec {"mesures": {...}}"""
+import sys
+from pathlib import Path
+
+from flask import Flask, jsonify, request
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
+from prediction import predire  # noqa: E402
+
+app = Flask(__name__)
+AVERTISSEMENT = "Démonstration sur des données très probablement simulées. Ne pas utiliser pour un diagnostic."
+
+
+@app.post("/predire")
+def route_predire():
+    corps = request.get_json(silent=True)
+    if not isinstance(corps, dict) or "mesures" not in corps:
+        return jsonify(erreur="Envoyez un objet JSON avec la clé « mesures »."), 400
+    try:
+        return jsonify(**predire(corps["mesures"]), avertissement=AVERTISSEMENT)
+    except ValueError as erreur:
+        return jsonify(erreur=str(erreur)), 400
+
+
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", port=5000)
