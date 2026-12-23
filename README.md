@@ -2,7 +2,7 @@
 
 Mon mémoire de master reconnaissait le type de diabète avec 90 % de réussite, mais sur des données très probablement simulées, et sans vraiment prédire les complications. Ce dépôt corrige ce travail et ajoute l'étape promise à la soutenance : **prédire de nouvelles complications chez 16 746 patients réels.**
 
-*Master's thesis project, reworked. Part 1: predicting new heart or kidney disease at a later hospital stay on real records from 130 US hospitals (AUC 0.62 and 0.67, risk groups that differ 3 to 4-fold). Part 2: 13-class diabetes type classification with XGBoost and SHAP, served by a Streamlit app and a Flask API. Includes an honest audit of the original data and deployment.*
+*Master's thesis project, reworked. Part 1: predicting new heart or kidney disease at a later hospital stay on real records from 130 US hospitals (AUC 0.62 and 0.67, risk groups that differ 3 to 4-fold). Part 2: 13-class diabetes type classification with XGBoost and SHAP, served by a Streamlit app and a Flask API, with a sourced question-answering chat. Includes an honest audit of the original data and deployment.*
 
 **Origine.** Master en intelligence artificielle, Dakar Institute of Technology. Mémoire « Développement d'un système de prédiction des complications des maladies chroniques à l'aide de l'IA : cas du diabète », soutenu le 25 janvier 2025. Version reprise et complétée en décembre 2026.
 
@@ -50,6 +50,31 @@ La moyenne cache des écarts. Le diabète de type 2 n'est reconnu que dans 67 % 
 
 ![Mesures importantes](resultats/importance_shap.png)
 
+## 3. Poser une question
+
+![Le chat de l'application](resultats/chat.png)
+
+Un second onglet de l'application répond aux questions sur le diabète, sur ce projet et sur le résultat affiché (« Explique-moi ce résultat »).
+
+- **Des réponses vérifiables.** Les réponses viennent de 45 fiches courtes. Celles sur le diabète citent leur source : OMS, CDC, NIDDK, Diabetes UK. Elles n'ont pas été relues par un médecin.
+- **La sécurité d'abord.** Une urgence, une question de dose ou une détresse passe avant toute recherche. Le chat ne conseille aucun médicament.
+- **Le doute est dit.** Si le chat hésite, il propose trois sujets au lieu de répondre. Le titre de la fiche est toujours affiché, pour voir tout de suite si elle correspond à la question.
+- **Un modèle de langage local, si l'on veut.** Avec [Ollama](https://ollama.com), un modèle installé sur l'ordinateur reformule la réponse à partir des fiches. Toute réponse qui contient un nombre absent des fiches est écartée. Cette option a été testée avec un serveur simulé, pas encore avec un vrai modèle.
+
+Mesure sur 55 questions nouvelles, écrites après la mise au point :
+
+| | Résultat |
+|---|---:|
+| Bonne fiche affichée tout de suite | 12 sur 30 |
+| Bonne fiche affichée ou proposée | 24 sur 30 |
+| Autre fiche affichée à la place | 6 sur 30 |
+| Questions hors sujet laissées sans réponse | 10 sur 10 |
+| Situations prioritaires bien traitées | 11 sur 15 |
+
+Les quatre situations manquées ont ensuite été ajoutées aux règles, mais d'autres formulations peuvent encore échapper au chat. C'est pourquoi l'onglet affiche toujours l'appel aux urgences. Ce chat n'est pas un service médical.
+
+Chercher par les mots atteint ici sa limite : « Quel type touche le plus de monde ? » ne ressemble à aucune fiche. Les vecteurs de mots de spaCy, essayés sur un jeu précédent, n'ont presque rien changé. La prochaine étape est un vrai modèle de langage, avec les mêmes fiches et les mêmes règles de sécurité.
+
 ## Ce que j'ai corrigé depuis la soutenance
 
 | Première version | Problème | Correction |
@@ -64,15 +89,16 @@ La première ligne est la leçon principale : un bon score à l'entraînement ne
 
 ```bash
 pip install -r requirements.txt
-streamlit run app.py                 # application : types de diabète
-python api.py                        # API : POST /predire
+streamlit run app.py                 # application : types de diabète et chat
+python api.py                        # API : POST /predire et POST /question
 python -m pytest                     # tests
 
 python src/predire_complications.py  # partie 1, avec diabetic_data.csv
 python src/entrainer.py              # partie 2, avec diabetes_dataset00.csv
+python src/evaluer_chat.py           # partie 3, mesure du chat
 ```
 
-L'application et l'API fonctionnent sans télécharger de données. Les deux dernières commandes refont tous les calculs et les graphiques.
+L'application et l'API fonctionnent sans télécharger de données. Les commandes des parties 1 et 2 refont tous les calculs et les graphiques.
 
 L'application refuse une mesure absente ou hors des valeurs connues du modèle. Il ne devine pas.
 
@@ -110,6 +136,8 @@ Les fichiers ne sont pas redistribués ici. Placez-les dans `donnees/`.
 | `src/predire_complications.py` | Partie 1 : modèles, mesures, graphique |
 | `src/donnees.py` | Partie 2 : contrôle du fichier et séparation apprentissage, validation, test |
 | `src/entrainer.py` | Partie 2 : comparaison des modèles, résultats, graphiques |
+| `src/chat.py`, `src/evaluer_chat.py` | Partie 3 : règles de sécurité, recherche, réponse, mesure |
+| `documents/` | Partie 3 : les fiches et leurs sources |
 | `src/prediction.py` | Prédiction et explication, utilisées par l'application et l'API |
 | `src/types_diabete.py` | Noms des types et tableau des complications |
 | `app.py`, `api.py` | Application Streamlit et API Flask |
