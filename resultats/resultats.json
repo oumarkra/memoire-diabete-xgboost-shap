@@ -1,0 +1,128 @@
+{
+  "lignes": 70000,
+  "test": 7000,
+  "types": 13,
+  "hasard": 0.07692307692307693,
+  "comparaison": {
+    "Régression logistique": {
+      "validation": {
+        "exactitude": 0.76,
+        "f1_macro": 0.7593224093185125
+      },
+      "test": {
+        "exactitude": 0.7507142857142857,
+        "f1_macro": 0.749659296507876
+      }
+    },
+    "Random Forest": {
+      "validation": {
+        "exactitude": 0.907,
+        "f1_macro": 0.9059351765300504
+      },
+      "test": {
+        "exactitude": 0.905,
+        "f1_macro": 0.903967398485209
+      }
+    },
+    "Réseau de neurones": {
+      "validation": {
+        "exactitude": 0.8674285714285714,
+        "f1_macro": 0.8670056794450347
+      },
+      "test": {
+        "exactitude": 0.8621428571428571,
+        "f1_macro": 0.8620580156175008
+      }
+    },
+    "XGBoost": {
+      "validation": {
+        "exactitude": 0.9084285714285715,
+        "f1_macro": 0.907361329994274
+      },
+      "test": {
+        "exactitude": 0.9042857142857142,
+        "f1_macro": 0.9031368363572786
+      }
+    }
+  },
+  "bon_type_dans_les_deux_premiers": 0.989,
+  "exactitude_avec_les_33_variables": 0.9064285714285715,
+  "categories": 20,
+  "categories_p_inferieur_0_05": [
+    "Genetic Markers"
+  ],
+  "p_valeurs": {
+    "Genetic Markers": 0.005307676008019055,
+    "Autoantibodies": 0.8636984425231025,
+    "Family History": 0.9622894989298306,
+    "Environmental Factors": 0.1935066265802383,
+    "Physical Activity": 0.21009459568892525,
+    "Dietary Habits": 0.6216092545399454,
+    "Ethnicity": 0.4782127620234843,
+    "Socioeconomic Factors": 0.1913917840668307,
+    "Smoking Status": 0.43062105474645346,
+    "Alcohol Consumption": 0.6180931882917977,
+    "Glucose Tolerance Test": 0.45478811152326937,
+    "History of PCOS": 0.526368173175491,
+    "Previous Gestational Diabetes": 0.8179574068346683,
+    "Pregnancy History": 0.3930430090532035,
+    "Cystic Fibrosis Diagnosis": 0.8629768140293683,
+    "Steroid Use History": 0.667290533908903,
+    "Genetic Testing": 0.46555292661430314,
+    "Liver Function Tests": 0.4204892583693463,
+    "Urine Test": 0.1686074687611636,
+    "Early Onset Symptoms": 0.591225169522295
+  },
+  "rappel_par_type": {
+    "Cystic Fibrosis-Related Diabetes (CFRD)": 0.9322344322344323,
+    "Gestational Diabetes": 0.9550561797752809,
+    "LADA": 0.9272030651340997,
+    "MODY": 0.8183453237410072,
+    "Neonatal Diabetes Mellitus (NDM)": 1.0,
+    "Prediabetic": 1.0,
+    "Secondary Diabetes": 0.7700729927007299,
+    "Steroid-Induced Diabetes": 0.875,
+    "Type 1 Diabetes": 1.0,
+    "Type 2 Diabetes": 0.6666666666666666,
+    "Type 3c Diabetes (Pancreatogenic Diabetes)": 1.0,
+    "Wolcott-Rallison Syndrome": 0.8444444444444444,
+    "Wolfram Syndrome": 0.9736346516007532
+  },
+  "principales_confusions": [
+    [
+      "Type 2 Diabetes",
+      "Secondary Diabetes",
+      0.18703703703703703
+    ],
+    [
+      "MODY",
+      "Type 1 Diabetes",
+      0.18165467625899281
+    ],
+    [
+      "Wolcott-Rallison Syndrome",
+      "Wolfram Syndrome",
+      0.15555555555555556
+    ],
+    [
+      "Type 2 Diabetes",
+      "Steroid-Induced Diabetes",
+      0.11666666666666667
+    ]
+  ],
+  "importance_shap": {
+    "Age": 1.322352647781372,
+    "Blood Glucose Levels": 1.1948729753494263,
+    "Weight Gain During Pregnancy": 0.8776434659957886,
+    "Blood Pressure": 0.7687057256698608,
+    "BMI": 0.59844970703125,
+    "Cholesterol Levels": 0.5896562337875366,
+    "Waist Circumference": 0.5360843539237976,
+    "Insulin Levels": 0.4827231168746948,
+    "Digestive Enzyme Levels": 0.48203128576278687,
+    "Birth Weight": 0.37547484040260315,
+    "Pulmonary Function": 0.25380048155784607,
+    "Pancreatic Health": 0.1375552862882614,
+    "Neurological Assessments": 0.09574621170759201
+  }
+}
