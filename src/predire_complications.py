@@ -34,7 +34,8 @@ def groupes_de_risque(y, p, parts=5):
             for g in np.array_split(np.argsort(p, kind="stable"), parts)]
 
 
-def etudier(nom, premier, ensuite):
+def etudier(nom, premier, ensuite, details=False):
+    """Résultats sur les patients de test ; avec details, aussi leur position et leur risque prédit."""
     a_risque = premier.index[~premier[nom].to_numpy()]
     x = variables(premier.loc[a_risque]).drop(columns=f"deja_{nom}")
     y = ensuite.loc[a_risque, nom].to_numpy().astype(int)
@@ -62,7 +63,7 @@ def etudier(nom, premier, ensuite):
     retenu = max(validation, key=validation.get)
     p = probabilites[retenu]
     femme = xt.femme.to_numpy() == 1
-    return {
+    resultat = {
         "patients": len(y), "test": len(yt), "nouvelles_complications": int(y.sum()), "frequence": float(y.mean()),
         "auc": {m: {"valeur": float(roc_auc_score(yt, q)), "ic95": intervalle_auc(yt, q)} for m, q in probabilites.items()},
         "auc_validation": {m: float(v) for m, v in validation.items()}, "retenu": retenu,
@@ -70,6 +71,7 @@ def etudier(nom, premier, ensuite):
         "brier": float(brier_score_loss(yt, p)), "brier_sans_modele": float(yt.mean() * (1 - yt.mean())),
         "groupes_de_risque": groupes_de_risque(yt, p), "importance_shap": importance,
     }
+    return (resultat, x.index.get_indexer(xt.index), p) if details else resultat
 
 
 def graphique(resultats):

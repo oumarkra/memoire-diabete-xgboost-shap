@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diabète : quels patients suivre en priorité ?</title>
+<style>
+:root{color-scheme:light;--fond:#f4f5f3;--carte:#fff;--encre:#1b1f1d;--encre2:#5c6461;--trait:#dfe3e0;--serie:#257de0;--serie2:#f47230}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--fond);color:var(--encre);font:16px/1.45 system-ui,"Segoe UI",Roboto,sans-serif}
+main,header,footer{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding-top:22px}
+h1{font-size:26px;line-height:1.2;margin:0 0 4px;text-wrap:balance}
+h2{font-size:17px;margin:0;text-wrap:balance}
+.sous{color:var(--encre2);margin:0}
+.avis{background:#fff4d6;border:1px solid #ecd28a;border-radius:8px;padding:8px 14px;margin:0 0 16px;font-weight:600}
+.filtres{display:flex;flex-wrap:wrap;gap:12px 20px;margin:18px 0}
+label{font-size:14px;color:var(--encre2)}
+.filtres label,.champ{display:grid;gap:4px}
+select{font:inherit;padding:8px 10px;border:1px solid #b9c0bc;border-radius:8px;background:#fff;color:var(--encre);max-width:100%}
+input[type=range]{width:100%;margin:6px 0;accent-color:var(--serie);height:24px}
+input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--serie)}
+:focus-visible{outline:3px solid #84b9f3;outline-offset:2px}
+.tuiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tuile{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:14px}
+.tuile .nom{font-size:14px;color:var(--encre2);margin:0}
+.tuile .val{font-size:30px;font-weight:650;line-height:1.2;margin:2px 0}
+.petit{font-size:14px;color:var(--encre2);margin:0}
+.grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+.bloc{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:18px;min-width:0}
+.bloc>.petit{margin:2px 0 12px}
+.reponse{font-size:18px;margin:10px 0 4px}
+.reponse b{font-weight:650}
+svg{display:block;width:100%;height:auto}
+.legende{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--encre2);margin-top:8px}
+.legende i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.reglages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}
+.reglages output{color:var(--encre);font-weight:650}
+fieldset{border:0;padding:0;margin:14px 0 0}
+legend{font-size:14px;color:var(--encre2);padding:0;margin-bottom:6px}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px}
+.cases label{display:flex;align-items:center;gap:8px;color:var(--encre);font-size:15px;min-height:32px}
+.risque{border-top:1px solid var(--trait);margin-top:16px;padding-top:14px}
+.risque .val{font-size:44px;font-weight:650;line-height:1.1;margin:0}
+.risque p{margin:4px 0}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th{font-size:14px;text-align:left;color:var(--encre2);font-weight:600;border-bottom:1px solid #b9c0bc;padding:6px 8px;vertical-align:bottom}
+td{border-bottom:1px solid var(--trait);padding:7px 8px}
+th.n,td.n{text-align:right}td.n{white-space:nowrap}
+tr.theme td{font-weight:650;padding-top:16px}
+summary{cursor:pointer;font-weight:650;font-size:17px;padding:2px 0}
+details p{margin:8px 0}
+#bulle{position:fixed;pointer-events:none;background:#1b1f1d;color:#fff;border-radius:8px;padding:8px 12px;font-size:14px;max-width:260px;opacity:0;z-index:9}
+#bulle b{display:block}
+a{color:#1b64be}
+footer{padding:6px 20px 40px;color:var(--encre2);font-size:14px}
+@media(max-width:1000px){.tuiles{grid-template-columns:repeat(2,1fr)}.grille{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){h1{font-size:22px}.filtres label,select{width:100%}.tuile .val{font-size:26px}.reglages{grid-template-columns:minmax(0,1fr)}}
+@media print{body{background:#fff}.filtres{display:none}.bloc,.tuile{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<p class="avis">Démonstration sur de vrais dossiers anonymes, venus d'hôpitaux américains (1999 à 2008). Ne pas l'utiliser pour un diagnostic.</p>
+<h1>Diabète : quels patients suivre en priorité ?</h1>
+<p class="sous" id="sous"></p>
+<div class="filtres">
+<label>Maladie à prévoir<select id="maladie"></select></label>
+<label>Patients<select id="groupe"></select></label>
+</div>
+</header>
+<main>
+<div class="tuiles" id="tuiles"></div>
+<div class="grille">
+<section class="bloc"><h2>Combien de patients pouvez-vous suivre ?</h2><p class="petit">Le modèle classe les patients du plus au moins à risque. Déplacez le curseur.</p>
+<label for="part">Part des patients suivis : <output id="v-part" for="part"></output></label><input type="range" id="part" min="5" max="50" step="5" value="20">
+<p class="reponse" id="r-suivi" aria-live="polite"></p><p class="petit" id="d-suivi"></p><svg id="suivi" role="img" aria-label="Part des futurs malades trouvés selon la part des patients suivis. Les valeurs figurent dans le tableau en bas de page."></svg></section>
+<section class="bloc"><h2 id="t-profils"></h2><p class="petit">Part des patients avec une nouvelle maladie notée à un séjour suivant. Le trait fin montre l'intervalle à 95 %.</p>
+<label class="champ">Comparer selon<select id="theme"></select></label><svg id="profils" role="img" aria-labelledby="t-profils" style="margin-top:14px"></svg><p class="petit" id="n-profils" style="margin:12px 0 0"></p></section>
+</div>
+<div class="grille">
+<section class="bloc"><h2>Essayer un profil de patient</h2><p class="petit" id="s-simulateur"></p>
+<div class="reglages" id="reglages"></div><fieldset><legend>Au premier séjour</legend><div class="cases" id="cases"></div></fieldset>
+<div class="risque" aria-live="polite"><p class="petit" id="r-titre"></p><p class="val" id="r-risque"></p><p id="r-phrase"></p><p class="petit" id="r-plus"></p><p class="petit" id="r-moins"></p></div></section>
+<section class="bloc"><h2>Le modèle dit-il vrai ?</h2><p class="petit" id="s-verite"></p><svg id="verite" role="img" aria-label="Risque prévu et part observée dans cinq groupes de patients. Les valeurs figurent dans le tableau en bas de page."></svg><div class="legende"><span><i style="background:var(--serie2)"></i>Prévu par le modèle</span><span><i style="background:var(--serie)"></i>Observé ensuite</span></div><p id="r-verite" style="margin:14px 0 0"></p></section>
+</div>
+<details class="bloc"><summary>Voir tous les chiffres</summary>
+<p class="petit" id="s-tableau"></p><div class="defile"><table><thead><tr><th>Profil</th><th class="n">Nouvelle maladie</th><th class="n">Intervalle à 95 %</th><th class="n">Patients</th></tr></thead><tbody id="tab-profils"></tbody></table></div>
+<p style="margin-top:24px"><b>Selon la part des patients suivis</b></p><div class="defile"><table><thead><tr><th>Patients suivis</th><th class="n">Futurs malades trouvés</th><th class="n">Intervalle à 95 %</th><th class="n">Malades parmi les suivis</th></tr></thead><tbody id="tab-suivi"></tbody></table></div>
+<p style="margin-top:24px"><b>Prévu et observé</b></p><div class="defile"><table><thead><tr><th>Groupe</th><th class="n">Prévu</th><th class="n">Observé</th><th class="n">Intervalle à 95 %</th><th class="n">Patients</th></tr></thead><tbody id="tab-verite"></tbody></table></div>
+</details>
+</main>
+<footer>
+<p><b>À savoir.</b> Seuls les patients revenus à l'hôpital sont étudiés, et chaque séjour ne donne que trois diagnostics. Les dates ne sont pas connues. Rien ne garantit les mêmes résultats en Afrique de l'Ouest. Un écart entre deux profils n'est pas une cause : par exemple, les médecins évitent la metformine quand les reins sont fragiles. Les groupes de moins de 100 patients ne sont pas affichés.</p>
+<p>Données : Clore, Cios, DeShazo et Strack (2014), <a href="https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hopitals+for+years+1999-2008">Diabetes 130-US Hospitals for Years 1999-2008</a>, UCI, licence CC BY 4.0. Cette page ne contient que des résultats regroupés, sans aucun dossier.</p>
+<p>Oumar KRA, d'après son mémoire de master au Dakar Institute of Technology. <a href="https://github.com/oumarkra/memoire-diabete-xgboost-shap">Méthode et code du projet</a></p>
+</footer>
+<div id="bulle" role="status"></div>
+<script>
+const D=/*DONNEES*/null;
+const $=i=>document.getElementById(i),NS="http://www.w3.org/2000/svg",ENCRE="#1b1f1d",GRIS="#5c6461";
+const NOMS={coeur:{court:"maladie du cœur",du:"du cœur"},rein:{court:"maladie du rein",du:"du rein"}},NIVEAUX=["Très faible","Faible","Moyen","Élevé","Très élevé"];
+const etat={maladie:"rein",groupe:"tous",part:20,theme:"Âge"};
+const f=(x,d=0)=>x.toFixed(d).replace(".",","),nb=x=>x.toLocaleString("fr-FR");
+const el=(t,o={},txt)=>{const e=document.createElement(t);for(const k in o)k=="class"?e.className=o[k]:e.setAttribute(k,o[k]);if(txt!=null)e.textContent=txt;return e};
+const sv=(t,o,txt)=>{const e=document.createElementNS(NS,t);for(const k in o)e.setAttribute(k,o[k]);if(txt!=null)e.textContent=txt;return e};
+const M=()=>D.complications[etat.maladie],G=()=>M().groupes[etat.groupe];
+function bulle(ev,titre,lignes){const b=$("bulle");b.replaceChildren(el("b",{},titre),...lignes.map(l=>el("div",{},l)));b.style.opacity=1;
+ const r=b.getBoundingClientRect();let x=ev.clientX+14,y=ev.clientY+14;if(x+r.width>innerWidth-8)x=ev.clientX-r.width-14;if(y+r.height>innerHeight-8)y=ev.clientY-r.height-14;b.style.left=Math.max(8,x)+"px";b.style.top=y+"px"}
+const cache=()=>$("bulle").style.opacity=0;
+const survol=(e,t,l)=>{e.onmousemove=ev=>bulle(ev,t,l);e.onmouseleave=cache;return e};
+const largeur=s=>Math.max(270,s.parentNode.clientWidth-36);
+const texte=(x,y,t,o={})=>sv("text",{x,y,"font-size":14,fill:GRIS,...o},t);
+const intervalle=r=>f(r.bas,1)+" à "+f(r.haut,1)+" %";
+
+function tuiles(){const g=G(),c=g.cinquiemes,n=NOMS[etat.maladie];
+ const L=[["Patients sans "+n.court+" au départ",nb(g.ensemble.n),"notée au premier séjour"],["Nouvelle "+n.court+" ensuite",f(g.ensemble.valeur)+" %","notée à un séjour suivant"],
+  ["Parmi les 20 % les plus à risque",f(c[4].valeur)+" %","selon le modèle"],["Parmi les 20 % les moins à risque",f(c[0].valeur)+" %","selon le modèle"]];
+ $("tuiles").replaceChildren(...L.map(([a,b,d])=>{const t=el("div",{class:"tuile"});t.append(el("p",{class:"nom"},a),el("p",{class:"val"},b),el("p",{class:"petit"},d));return t}))}
+
+function suivi(){const g=G(),P=g.suivi,q=P.find(p=>p.part==etat.part),s=$("suivi"),W=largeur(s),H=W<460?270:320,a=46,d=22,h=14,b=44;
+ $("v-part").textContent=etat.part+" %";$("part").setAttribute("aria-valuetext",etat.part+" % des patients");
+ // Sur 1 000 patients, avec les fréquences mesurées sur les patients de test.
+ const suivis=10*etat.part,total=Math.round(g.futurs_malades),trouves=Math.round(total*q.trouves/100);
+ $("r-suivi").replaceChildren("On trouve ",el("b",{},f(q.trouves)+" % des futurs malades "+NOMS[etat.maladie].du),". Au hasard, on en trouverait "+etat.part+" %.");
+ $("d-suivi").textContent="Sur 1 000 patients : "+suivis+" suivis, "+trouves+" futurs malades trouvés, "+(total-trouves)+" manqués.";
+ const haut=80,x=v=>a+(W-a-d)*v/50,y=v=>h+(haut-v)/haut*(H-h-b),o=[];s.setAttribute("viewBox",`0 0 ${W} ${H}`);
+ for(let v=0;v<=haut;v+=20)o.push(sv("line",{x1:a,x2:W-d,y1:y(v),y2:y(v),stroke:"#dfe3e0"}),texte(a-8,y(v)+5,v+" %",{"text-anchor":"end"}));
+ for(let v=0;v<=50;v+=10)o.push(texte(x(v),H-24,v+" %",{"text-anchor":"middle"}));
+ o.push(texte((a+W-d)/2,H-4,"Part des patients suivis",{"text-anchor":"middle"}));
+ const pts=[{part:0,trouves:0,bas:0,haut:0},...P],l=k=>pts.map((p,i)=>(i?"L":"M")+x(p.part)+" "+y(p[k])).join("");
+ o.push(sv("path",{d:l("haut")+pts.slice().reverse().map(p=>"L"+x(p.part)+" "+y(p.bas)).join("")+"Z",fill:"var(--serie)",opacity:.1}));
+ o.push(sv("line",{x1:x(0),y1:y(0),x2:x(50),y2:y(50),stroke:GRIS,"stroke-width":1.5,"stroke-dasharray":"6 4"}),texte(x(50),y(50)+(W<460?62:48),"Au hasard",{"text-anchor":"end"}));
+ o.push(sv("path",{d:l("trouves"),fill:"none",stroke:"var(--serie)","stroke-width":2,"stroke-linejoin":"round"}),texte(x(50),y(P.at(-1).haut)-8,"Avec le modèle",{"text-anchor":"end",fill:ENCRE,"font-weight":650}));
+ o.push(sv("line",{x1:x(q.part),x2:x(q.part),y1:y(q.trouves),y2:y(0),stroke:"var(--serie)"}),sv("circle",{cx:x(q.part),cy:y(q.trouves),r:6,fill:"var(--serie)",stroke:"#fff","stroke-width":2}));
+ P.forEach(p=>{const z=survol(sv("rect",{x:x(p.part-2.5),y:h,width:x(5)-x(0),height:H-h-b,fill:"transparent",style:"cursor:pointer"}),p.part+" % des patients suivis",["Futurs malades trouvés : "+f(p.trouves,1)+" % (intervalle : "+intervalle(p)+")","Malades parmi les suivis : "+f(p.frequence,1)+" %"]);z.onclick=()=>{etat.part=p.part;$("part").value=p.part;suivi()};o.push(z)});
+ s.replaceChildren(...o)}
+
+function profils(){const g=G(),L=g.profils[etat.theme],s=$("profils"),W=largeur(s),a=W<460?122:138,d=58,pas=W<460?42:50,h=26,H=h+L.length*pas+6,ref=g.ensemble.valeur;
+ const maxi=Math.max(ref,...L.filter(p=>p.resultat).map(p=>p.resultat.haut)),x=v=>a+(W-a-d)*v/maxi,o=[];s.setAttribute("viewBox",`0 0 ${W} ${H}`);
+ $("t-profils").textContent="Qui a le plus souvent une nouvelle "+NOMS[etat.maladie].court+" ?";
+ L.forEach((p,i)=>{const y=h+i*pas+pas/2,r=p.resultat;o.push(texte(a-10,y+5,p.nom,{"text-anchor":"end",fill:ENCRE}));
+  if(!r){o.push(texte(a+4,y+5,"Moins de "+D.minimum+" patients"));return}
+  const w=Math.max(4,x(r.valeur)-a);o.push(sv("path",{d:`M${a} ${y-10}h${w-4}q4 0 4 4v12q0 4 -4 4h${-(w-4)}z`,fill:"var(--serie)"}))});
+ o.push(sv("line",{x1:x(ref),x2:x(ref),y1:h-4,y2:H,stroke:GRIS,"stroke-width":1.5,"stroke-dasharray":"6 4"}),texte(x(ref),14,"Ensemble : "+f(ref,1)+" %",{"text-anchor":x(ref)>W-90?"end":"middle"}));
+ L.forEach((p,i)=>{const y=h+i*pas+pas/2,r=p.resultat;if(!r)return;
+  o.push(sv("line",{x1:x(r.bas),x2:x(r.haut),y1:y,y2:y,stroke:ENCRE,"stroke-width":1.5}),texte(x(r.haut)+7,y+5,f(r.valeur,1)+" %",{fill:ENCRE,"font-weight":650,stroke:"#fff","stroke-width":4,"paint-order":"stroke"}));
+  o.push(survol(sv("rect",{x:0,y:y-pas/2,width:W,height:pas,fill:"transparent"}),p.nom,["Nouvelle "+NOMS[etat.maladie].court+" : "+f(r.valeur,1)+" %","Intervalle : "+intervalle(r),"Patients : "+nb(r.n)]))});
+ s.replaceChildren(...o);
+ $("n-profils").textContent=etat.theme=="Traitement au premier séjour"?"Ne pas lire comme un effet du traitement : les médecins choisissent selon l'état du patient.":etat.theme=="Maladies déjà notées"?"Un même patient peut compter dans plusieurs lignes.":etat.theme.startsWith("HbA1c")?"Ce taux n'a pas été mesuré chez la plupart des patients.":""}
+
+function verite(){const C=G().cinquiemes,s=$("verite"),W=largeur(s),a=90,d=22,pas=W<460?44:66,b=26,H=C.length*pas+b+6,brut=Math.max(...C.map(c=>Math.max(c.haut,c.prevu))),k=brut>25?10:5,maxi=Math.ceil(brut/k)*k,x=v=>a+(W-a-d)*v/maxi,o=[];s.setAttribute("viewBox",`0 0 ${W} ${H}`);
+ $("s-verite").textContent=nb(G().test)+" patients jamais vus par le modèle, partagés en cinq groupes selon le risque prévu.";
+ for(let v=0;v<=maxi;v+=k)o.push(sv("line",{x1:x(v),x2:x(v),y1:4,y2:H-b,stroke:"#dfe3e0"}),texte(x(v),H-6,v+" %",{"text-anchor":"middle"}));
+ C.slice().reverse().forEach((c,i)=>{const y=6+i*pas+pas/2,n=NIVEAUX[4-i];o.push(texte(a-10,y+5,n,{"text-anchor":"end",fill:ENCRE}),sv("line",{x1:x(c.bas),x2:x(c.haut),y1:y,y2:y,stroke:"var(--serie)","stroke-width":2,opacity:.55}),
+  sv("circle",{cx:x(c.valeur),cy:y,r:6,fill:"var(--serie)",stroke:"#fff","stroke-width":2}),sv("circle",{cx:x(c.prevu),cy:y,r:6,fill:"var(--serie2)",stroke:"#fff","stroke-width":2}),
+  survol(sv("rect",{x:0,y:y-pas/2,width:W,height:pas,fill:"transparent"}),"Risque "+n.toLowerCase(),["Prévu : "+f(c.prevu,1)+" %","Observé : "+f(c.valeur,1)+" % (intervalle : "+intervalle(c)+")","Patients : "+nb(c.n)]))});
+ s.replaceChildren(...o);
+ const hors=C.filter(c=>c.prevu<c.bas||c.prevu>c.haut).length;
+ $("r-verite").textContent=(hors?"Dans "+hors+" groupe"+(hors>1?"s":"")+" sur 5, le risque prévu sort de l'intervalle observé. ":"Dans les cinq groupes, le risque prévu est dans l'intervalle observé. ")+"Le modèle classe mieux que le hasard, mais il reste imprécis : score AUC de "+f(G().auc,2)+", où 0,5 est le hasard et 1 la perfection."}
+
+// Simulateur : une version simplifiée du modèle, calculée dans la page.
+const CURSEURS=[["age","Âge",25,95,65,v=>v+" ans"],["nombre_diagnostics","Nombre de diagnostics",1,9,6,v=>v==9?"9 ou plus":v],["medicaments","Nombre de médicaments",1,40,15,v=>v],["jours_hospitalises","Durée du séjour",1,14,4,v=>v+(v>1?" jours":" jour")]];
+const CASES=[["femme","Femme"],["metformine","Prend de la metformine"],["insuline_oui","Prend de l'insuline"],["deja_coeur","Maladie du cœur"],["deja_rein","Maladie du rein"],["deja_respiratoire","Maladie des poumons"],["deja_hypertension","Hypertension"]];
+const profil={femme:1,metformine:0,insuline_oui:0,deja_coeur:0,deja_rein:0,deja_respiratoire:0,deja_hypertension:0};CURSEURS.forEach(c=>profil[c[0]]=c[4]);
+function calculer(p,S){const v={...p,age2:(p.age-65)**2/100};let z=S.constante;for(const k in S.poids)z+=S.poids[k]*v[k];return 100/(1+Math.exp(-z))}
+function effets(p,S){const v={...p,age2:(p.age-65)**2/100},e=k=>S.poids[k]*(v[k]-S.moyennes[k]),L=[["l'âge",e("age")+e("age2")]];
+ const T={femme:["le fait d'être une femme","le fait d'être un homme"],nombre_diagnostics:["le nombre de diagnostics"],medicaments:["le nombre de médicaments"],jours_hospitalises:["la durée du séjour"],metformine:["la metformine","l'absence de metformine"],insuline_oui:["l'insuline","l'absence d'insuline"],deja_coeur:["la maladie du cœur","l'absence de maladie du cœur"],deja_rein:["la maladie du rein","l'absence de maladie du rein"],deja_respiratoire:["la maladie des poumons","l'absence de maladie des poumons"],deja_hypertension:["l'hypertension","l'absence d'hypertension"]};
+ for(const k in T)if(k in S.poids)L.push([T[k].length>1&&!v[k]?T[k][1]:T[k][0],e(k)]);return L.filter(l=>Math.abs(l[1])>=.05).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))}
+function simuler(){const S=M().simulateur,r=calculer(profil,S),E=effets(profil,S),n=NOMS[etat.maladie];
+ $("s-simulateur").textContent="Pour comprendre le modèle, pas pour connaître son propre risque. Version simplifiée : score AUC de "+f(S.auc,2)+".";
+ $("r-titre").textContent="Risque estimé d'une nouvelle "+n.court+" à un séjour suivant";$("r-risque").textContent=f(r)+" %";
+ const sous=S.rangs.filter(v=>v<=r).length-1,rang=Math.max(0,Math.min(100,sous*5));
+ const ecart=r/S.moyenne,mot=ecart>1.25?"plus que":ecart<.8?"moins que":"proche de";$("r-phrase").textContent="C'est "+mot+" la moyenne des patients étudiés ("+f(S.moyenne)+" %)."+(rang>=5&&rang<=95?" Environ "+rang+" % d'entre eux ont un risque plus faible.":"");
+ const liste=(s)=>E.filter(e=>s*e[1]>0).slice(0,3).map(e=>e[0]).join(", ");$("r-plus").textContent=liste(1)?"Ce qui augmente l'estimation : "+liste(1)+".":"";$("r-moins").textContent=liste(-1)?"Ce qui la diminue : "+liste(-1)+".":"";
+ document.querySelectorAll("#cases label").forEach(l=>l.hidden=l.dataset.cle=="deja_"+etat.maladie)}
+$("reglages").append(...CURSEURS.map(([k,t,a,b,v,u])=>{const d=el("div"),l=el("label",{for:"s-"+k},t+" : "),o=el("output",{for:"s-"+k},u(v)),i=el("input",{type:"range",id:"s-"+k,min:a,max:b,value:v});l.append(o);i.oninput=()=>{profil[k]=+i.value;o.textContent=u(+i.value);simuler()};d.append(l,i);return d}));
+$("cases").append(...CASES.map(([k,t])=>{const l=el("label",{"data-cle":k}),i=el("input",{type:"checkbox"});i.checked=!!profil[k];i.onchange=()=>{profil[k]=+i.checked;simuler()};l.append(i,t);return l}));
+
+function tableaux(){const g=G(),c=(...v)=>{const t=el("tr");v.forEach((x,i)=>t.append(el("td",i?{class:"n"}:{},x)));return t},L=[c("Ensemble",f(g.ensemble.valeur,1)+" %",intervalle(g.ensemble),nb(g.ensemble.n))];
+ $("s-tableau").textContent=M().titre+", "+D.groupes[etat.groupe].toLowerCase()+".";
+ for(const t in g.profils){const h=el("tr",{class:"theme"});h.append(el("td",{colspan:4},t));L.push(h,...g.profils[t].map(p=>p.resultat?c(p.nom,f(p.resultat.valeur,1)+" %",intervalle(p.resultat),nb(p.resultat.n)):c(p.nom,"–","–","moins de "+D.minimum)))}
+ $("tab-profils").replaceChildren(...L);$("tab-suivi").replaceChildren(...g.suivi.map(p=>c(p.part+" %",f(p.trouves,1)+" %",intervalle(p),f(p.frequence,1)+" %")));
+ $("tab-verite").replaceChildren(...g.cinquiemes.map((q,i)=>c("Risque "+NIVEAUX[i].toLowerCase(),f(q.prevu,1)+" %",f(q.valeur,1)+" %",intervalle(q),nb(q.n))))}
+function graphiques(){cache();suivi();profils();verite()}
+function tout(){tuiles();graphiques();simuler();tableaux()}
+$("sous").textContent=nb(D.patients)+" patients diabétiques revenus à l'hôpital. On prédit, dès le premier séjour, une nouvelle maladie du cœur ou du rein.";
+const options=(i,L,v)=>{$(i).append(...L.map(([k,t])=>el("option",{value:k},t)));$(i).value=v};
+options("maladie",Object.entries(D.complications).map(([k,v])=>[k,v.titre]),etat.maladie);options("groupe",Object.entries(D.groupes),etat.groupe);options("theme",Object.keys(G().profils).map(t=>[t,t]),etat.theme);
+$("maladie").onchange=e=>{etat.maladie=e.target.value;tout()};$("groupe").onchange=e=>{etat.groupe=e.target.value;tout()};$("theme").onchange=e=>{etat.theme=e.target.value;cache();profils()};$("part").oninput=e=>{etat.part=+e.target.value;suivi()};
+tout();addEventListener("resize",graphiques);
+</script>
+</body>
+</html>
