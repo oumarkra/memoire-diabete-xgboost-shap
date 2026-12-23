@@ -52,6 +52,10 @@ Questions : ces résultats sont-ils valables dans mon pays, en Afrique | quels s
 Non. C'est une démonstration de recherche. Elle ne remplace ni un médecin, ni une prise de sang.
 Questions : un hôpital peut-il utiliser cet outil | l'application remplace-t-elle un médecin | puis-je me fier à l'application | est-ce un dispositif médical | peut-elle dire si je suis malade | usage à l'hôpital
 
+## Tableau de bord
+Un tableau de bord interactif présente les résultats sur les vrais patients. On y choisit combien de patients suivre, on compare les profils et on essaie un simulateur. Il s'ouvre dans un navigateur : oumarkra.github.io/memoire-diabete-xgboost-shap
+Questions : y a-t-il un tableau de bord | où voir les graphiques | dashboard | comment explorer les résultats | simulateur
+
 ## Suite du projet
 Travailler sur des dossiers datés avec les résultats de laboratoire, puis faire valider l'outil par des cliniciens dans un hôpital d'Afrique de l'Ouest.
 Questions : quelle est la prochaine étape | qu'allez-vous améliorer | perspectives | projets futurs
