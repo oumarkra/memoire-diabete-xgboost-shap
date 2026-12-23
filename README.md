@@ -2,7 +2,13 @@
 
 Mon mémoire de master reconnaissait le type de diabète avec 90 % de réussite, mais sur des données très probablement simulées, et sans vraiment prédire les complications. Ce dépôt corrige ce travail et ajoute l'étape promise à la soutenance : **prédire de nouvelles complications chez 16 746 patients réels.**
 
-*Master's thesis project, reworked. Part 1: predicting new heart or kidney disease at a later hospital stay on real records from 130 US hospitals (AUC 0.62 and 0.67, risk groups that differ 3 to 4-fold). Part 2: 13-class diabetes type classification with XGBoost and SHAP, served by a Streamlit app and a Flask API, with a sourced question-answering chat. Includes an honest audit of the original data and deployment.*
+### [Ouvrir le tableau de bord interactif](https://oumarkra.github.io/memoire-diabete-xgboost-shap/)
+
+[![Tableau de bord](resultats/apercu_tableau.png)](https://oumarkra.github.io/memoire-diabete-xgboost-shap/)
+
+Il s'ouvre dans un navigateur, sans installation. On y choisit combien de patients on peut suivre, on compare les profils, on essaie un profil dans un simulateur et l'on voit où le modèle se trompe.
+
+*Master's thesis project, reworked. Part 1: predicting new heart or kidney disease at a later hospital stay on real records from 130 US hospitals (AUC 0.62 and 0.67, risk groups that differ 3 to 4-fold). Results are explored in an interactive dashboard. Part 2: 13-class diabetes type classification with XGBoost and SHAP, served by a Streamlit app and a Flask API, with a sourced question-answering chat. Includes an honest audit of the original data and deployment.*
 
 **Origine.** Master en intelligence artificielle, Dakar Institute of Technology. Mémoire « Développement d'un système de prédiction des complications des maladies chroniques à l'aide de l'IA : cas du diabète », soutenu le 25 janvier 2025. Version reprise et complétée en décembre 2026.
 
@@ -56,7 +62,7 @@ La moyenne cache des écarts. Le diabète de type 2 n'est reconnu que dans 67 % 
 
 Un second onglet de l'application répond aux questions sur le diabète, sur ce projet et sur le résultat affiché (« Explique-moi ce résultat »).
 
-- **Des réponses vérifiables.** Les réponses viennent de 45 fiches courtes. Celles sur le diabète citent leur source : OMS, CDC, NIDDK, Diabetes UK. Elles n'ont pas été relues par un médecin.
+- **Des réponses vérifiables.** Les réponses viennent de 46 fiches courtes. Celles sur le diabète citent leur source : OMS, CDC, NIDDK, Diabetes UK. Elles n'ont pas été relues par un médecin.
 - **La sécurité d'abord.** Une urgence, une question de dose ou une détresse passe avant toute recherche. Le chat ne conseille aucun médicament.
 - **Le doute est dit.** Si le chat hésite, il propose trois sujets au lieu de répondre. Le titre de la fiche est toujours affiché, pour voir tout de suite si elle correspond à la question.
 - **Un modèle de langage local, si l'on veut.** Avec [Ollama](https://ollama.com), un modèle installé sur l'ordinateur reformule la réponse à partir des fiches. Toute réponse qui contient un nombre absent des fiches est écartée. Cette option a été testée avec un serveur simulé, pas encore avec un vrai modèle.
@@ -94,6 +100,7 @@ python api.py                        # API : POST /predire et POST /question
 python -m pytest                     # tests
 
 python src/predire_complications.py  # partie 1, avec diabetic_data.csv
+python src/construire_tableau.py     # tableau de bord, avec diabetic_data.csv
 python src/entrainer.py              # partie 2, avec diabetes_dataset00.csv
 python src/evaluer_chat.py           # partie 3, mesure du chat
 ```
@@ -134,6 +141,7 @@ Les fichiers ne sont pas redistribués ici. Placez-les dans `donnees/`.
 |---|---|
 | `src/hopitaux.py` | Partie 1 : une ligne par patient, codes des complications |
 | `src/predire_complications.py` | Partie 1 : modèles, mesures, graphique |
+| `src/construire_tableau.py`, `src/modele_tableau.html` | Tableau de bord de la partie 1, écrit dans `resultats/tableau_de_bord.html` |
 | `src/donnees.py` | Partie 2 : contrôle du fichier et séparation apprentissage, validation, test |
 | `src/entrainer.py` | Partie 2 : comparaison des modèles, résultats, graphiques |
 | `src/chat.py`, `src/evaluer_chat.py` | Partie 3 : règles de sécurité, recherche, réponse, mesure |
